@@ -1,51 +1,81 @@
-# Musescore Printer
+# Songsterr Printer
 
-Print and download sheet music from Musescore. No downloads, no extensions—just a single command in your browser.
+Print and export tablature from [Songsterr](https://www.songsterr.com/) as PDF files. No downloads, no browser extensions, just a single command in your browser.
+
+**Songsterr Printer** is a fork of [AnsonLai/MuseScore-Printer](https://github.com/AnsonLai/MuseScore-Printer), adapted to work with Songsterr's interactive tablature viewer.
 
 ## Using a Bookmarklet
 
-1. **Create a bookmark** with the text `javascript:(async()=>{eval(await(await fetch("https://raw.githubusercontent.com/AnsonLai/MuseScore-Printer/master/originalCode.js")).text())})()`
-2. **Click bookmark** and enjoy your printed sheet music.
+1. **Create a bookmark** in your browser.
+2. Set its URL to the following JavaScript:
+
+   ```javascript
+   javascript:(async()=>{eval(await(await fetch("https://raw.githubusercontent.com/colmlenehan-gh/Songsterr-Printer/master/originalCode.js")).text())})()
+   ```
+
+3. **Open a Songsterr song** and click your bookmark.
+4. Your tablature will be prepared for printing.
 
 ## Quick Start (Chrome)
 
-1. **Open a Musescore song** (e.g., `https://musescore.com/user/8877016/scores/1974706`).
+1. **Open a Songsterr song**, for example, a guitar, bass or drum arrangement.
 2. **Open the Developer Console** by pressing `Ctrl` + `Shift` + `J` (Windows/Linux) or `Cmd` + `Option` + `J` (Mac).
-3. **Paste the following code** into the console and hit **Enter**:
+3. **Paste the following code** into the console and press **Enter**:
 
-```javascript
-eval(
-  await (
-    await fetch(
-      "https://raw.githubusercontent.com/AnsonLai/MuseScore-Printer/master/originalCode.js",
-    )
-  ).text(),
-);
-```
+   ```javascript
+   eval(
+     await (
+       await fetch(
+         "https://raw.githubusercontent.com/colmlenehan-gh/Songsterr-Printer/master/originalCode.js",
+       )
+     ).text(),
+   );
+   ```
 
-4. **Print and enjoy!** (Note: Long scores may take a few seconds to process).
+4. **Print and enjoy!** Once the tablature has been prepared, the browser's print dialog will open.
 
-> **Tip:** To save the file locally, change the destination to **Save as PDF** in your print dialog. You can also uncheck "Headers and Footers" in your print settings to remove the unsightly URL and dates from your final document.
+> **Tip:** To save your tablature locally, select **Save as PDF** as the print destination. You can also disable "Headers and Footers" in your print settings to remove the URL and date from the exported document.
 
 ## Other Browsers
 
 - **Firefox:** Press `Ctrl` + `Shift` + `K` (Windows/Linux) or `Cmd` + `Option` + `K` (Mac).
 - **Edge:** Press `Ctrl` + `Shift` + `J` (Windows/Linux) or `Cmd` + `Option` + `J` (Mac).
-- **Safari:** Press `Cmd` + `Option` + `C` _(Note: You must first enable the Develop menu in Safari's Advanced Preferences)._
+- **Safari:** Press `Cmd` + `Option` + `C` (Note: You must first enable the Develop menu in Safari's Advanced Preferences).
 
 ## Purpose
 
-Musescore houses a lot of the sheet music on the internet. They recently went the paid subscription route so lots and lots of public domain and user generated sheet music suddenly went behind a paywall. You can still view it on your computer, but you can't print or download.
+[Songsterr](https://www.songsterr.com/) hosts an extensive library of interactive guitar, bass and drum tablature. Its player allows musicians to follow arrangements, isolate individual instruments, adjust playback speed and practise specific sections.
 
-There seem to be some solutions with Greasemonkey but for anyone who wants to just print one song without downloading a bunch of plugins, this is the way to go. **Just paste it into your browser and you can print right off the page (or print as PDF). No fuss, no downloads, and you can get straight back into playing some music.**
+However, obtaining a clean, printable version of an entire arrangement can be inconvenient.
+
+Songsterr Printer aims to simplify this process by extracting the rendered tablature from Songsterr and preparing it for printing or PDF export.
+
+Rather than requiring users to install browser extensions, additional applications or other software, Songsterr Printer provides a lightweight, browser-based solution.
+
+**Open a song, execute the script and save the resulting printout as a PDF.**
 
 ## Troubleshooting
 
-Chances are, Musescore will not use the class name I search for indefinitely. For anyone who knows anything about HTML DOM, this will be a 10 second fix. There is little they can do as long as they continue to display sheet music on their page. Feel free to send me a message and I'm more than happy to update this project if it breaks.
+Songsterr dynamically renders its tablature, and its internal HTML structure and rendering implementation may change over time.
 
-## Testing
+Changes to its SVG notation, page structure, loading behaviour or rendering engine may cause the script to stop working.
 
-Try it on these examples!
+Long arrangements may also require additional time to load and render completely.
 
-- https://musescore.com/user/27114623/scores/4835917
-- LONG: https://musescore.com/user/5488236/scores/4842695
+If you encounter an issue, please open an issue in this repository with a description of the problem and, where possible, the affected Songsterr arrangement.
+
+Contributions, suggestions and improvements are welcome.
+
+## Credits
+
+Songsterr Printer is based on and forked from:
+
+- **Original project:** [AnsonLai/MuseScore-Printer](https://github.com/AnsonLai/MuseScore-Printer)
+- **Original author:** [Anson Lai](https://github.com/AnsonLai)
+- **Fork and Songsterr adaptation:** [Colm Lenehan](https://github.com/colmlenehan-gh)
+
+All credit for the original MuseScore Printer implementation belongs to its original author. Songsterr-specific modifications belong to this fork, subject to the original project's licence.
+
+## Repository
+
+[github.com/colmlenehan-gh/Songsterr-Printer](https://github.com/colmlenehan-gh/Songsterr-Printer)
